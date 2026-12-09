@@ -24,7 +24,9 @@ avaliação usa a régua padrão e recomende rodar `/entrevista-perfil`.
 
 1. **Leitura de reconhecimento**: identifique tipo de trabalho (monografia, artigo, projeto aplicado,
    relato técnico, produto), curso, tema, problema de pesquisa, objetivo geral, método e resultados.
-   Registre isso numa "ficha técnica" no topo do parecer.
+   Registre isso numa "ficha técnica" no topo do parecer. Pergunte se existe o **projeto de
+   pesquisa original** (pré-projeto, qualificação). Se existir, compare-o com o trabalho final:
+   a inconsistência não justificada é linha vermelha da professora.
 2. **Teste de coerência** (o "fio condutor"): problema → objetivos → referencial → método →
    resultados → conclusão. Aponte cada ruptura com localização precisa.
 3. **Avaliação por critério da rubrica**: para cada critério, dê um nível (descritores da rubrica),

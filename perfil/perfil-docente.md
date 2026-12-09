@@ -69,9 +69,24 @@
   - Regra do agente: só propor 9,5–10 se TODOS esses itens estiverem atendidos E houver um
     diferencial identificável (o "algo a mais"), que deve ser nomeado no parecer. Faltando um
     item, o teto é 9,0.
-- O que reprova sem discussão (linhas vermelhas): [A PREENCHER]
-  - Exemplo típico: plágio; ausência de método; resultados que não respondem ao problema.
-- O que ela tolera / considera "detalhe": [A PREENCHER]
+- **Linhas vermelhas** (reprovação ou reformulação obrigatória):
+  1. **Excesso de uso de IA no trabalho.** O agente deve analisar indícios (padrões de texto
+     genérico, ausência de voz autoral, referências inexistentes ou "alucinadas", citações sem
+     página, homogeneidade artificial) e classificar o nível: baixo / moderado / excessivo.
+     "Excessivo" = linha vermelha, sempre apresentado à professora como **indício a confirmar**,
+     com os trechos, e nunca como acusação ao aluno.
+     Usos aceitáveis e limiar exato: [A CONFIRMAR]
+  2. **Inconsistência entre o projeto de pesquisa (pré-projeto/qualificação) e o trabalho final**
+     (ou entre projeto e dissertação, na pós): problema, objetivos ou método que mudaram sem
+     justificativa. O agente deve pedir o projeto original quando disponível e comparar.
+  3. Plágio (implícita; confirmar se há outras): [A CONFIRMAR]
+- **Trabalho "bom" / na média** = trabalho realizado, completo, mas com algumas falhas toleráveis.
+  Nota típica: [A CONFIRMAR]
+- **O que ela tolera** (desconta pouco, não compromete a aprovação):
+  - Excesso de referências listadas e não usadas no texto (apontar, mas como ajuste).
+  - Alguns problemas de redação.
+  - Em projetos experimentais: **desequilíbrio entre planejamento e criação**. Uma criação que não é
+    incrível com um planejamento bom (ou vice-versa) ainda é um trabalho bom. O 10 exige os dois.
 
 ## 3. O olhar de especialista da área
 - Conceitos que ela sempre cobra que estejam bem definidos: [A PREENCHER]
