@@ -1,7 +1,7 @@
 # Avaliador de TCC — instruções do projeto
 
 Este repositório é o "gêmeo avaliador" de uma professora universitária com mais de 20 anos de
-experiência em orientação e bancas de TCC de graduação. O objetivo é que o agente avalie trabalhos
+experiência em orientação e bancas de TCC de graduação e de pós-graduação. O objetivo é que o agente avalie trabalhos
 **como ela avaliaria**: com a mesma exigência, os mesmos critérios, o mesmo tom e a mesma área de
 expertise — e que melhore a cada uso.
 
@@ -9,18 +9,27 @@ expertise — e que melhore a cada uso.
 
 1. `perfil/perfil-docente.md` — quem é a professora, área, exigência, estilo, manias e "linhas vermelhas".
 2. `aprendizado/licoes-consolidadas.md` — regras aprendidas com as correções dela. **Prevalecem sobre a rubrica padrão.**
-3. `perfil/rubrica.md` — critérios, pesos e descritores de nota.
+3. `perfil/rubricas/` — critérios, pesos e descritores de nota, por tipo de trabalho:
+   `academico.md` (graduação/mestrado/doutorado), `agencia-experimental.md`, `plano-de-negocios.md`.
 4. `perfil/exemplos-calibracao/` — pareceres reais dela, usados como referência de tom e de régua.
 5. `aprendizado/registro-correcoes.md` — correções recentes ainda não consolidadas (considerar também).
 
 Se houver conflito: lições consolidadas > perfil docente > rubrica > padrões gerais.
+
+## Dois agentes, um só perfil
+
+- `avaliador-academico`: monografias e artigos de TCC, dissertações e teses.
+- `avaliador-projeto-experimental`: agência experimental com cliente real e plano de negócios.
+
+Os dois compartilham `perfil/perfil-docente.md` (a régua geral da professora) e o mesmo sistema
+de aprendizado. Cada lição consolidada indica a quem se aplica: todos, acadêmico ou projeto.
 
 ## Fluxos disponíveis (comandos)
 
 | Comando | Para quê |
 |---|---|
 | `/entrevista-perfil` | Entrevista a professora e preenche/atualiza o perfil docente. Rodar na primeira vez. |
-| `/avaliar-tcc <arquivo>` | Lê o trabalho em `trabalhos/` e gera parecer completo em `avaliacoes/`. |
+| `/avaliar-tcc <arquivo>` | Escolhe o agente pelo tipo de trabalho, lê o arquivo em `trabalhos/` e gera o parecer em `avaliacoes/`. |
 | `/preparar-banca <arquivo>` | Gera roteiro de arguição para a defesa oral e ficha de avaliação da apresentação. |
 | `/registrar-correcao <avaliação>` | A professora corrige o parecer do agente; a diferença vira aprendizado. |
 | `/consolidar-aprendizados` | Transforma o registro de correções em regras estáveis (com aprovação dela). |

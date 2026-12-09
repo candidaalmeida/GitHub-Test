@@ -8,9 +8,10 @@ description: Transforma as correções registradas em regras estáveis do agente
    - aparece em 2 ou mais correções, **ou**
    - a professora o declarou explicitamente como regra geral.
 3. Para cada padrão, proponha:
-   - uma lição `L-NNN` (frase imperativa, verificável, com a categoria certa), e/ou
+   - uma lição `L-NNN` (frase imperativa, verificável, com a categoria certa e o escopo:
+     todos, acadêmico ou projeto), e/ou
    - uma alteração no perfil docente, e/ou
-   - uma alteração de peso/descritor na rubrica, e/ou
+   - uma alteração de peso/descritor na rubrica correspondente em `perfil/rubricas/`, e/ou
    - um ajuste no "fator professora" se a calibração mostrar viés sistemático
      (ex.: agente dá em média +0,8 a mais → registrar no perfil, seção 7).
 4. Verifique conflitos com lições existentes; se houver, mostre as duas e pergunte qual vale.

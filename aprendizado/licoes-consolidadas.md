@@ -23,5 +23,5 @@ _(nenhuma ainda)_
 _(nenhuma ainda)_
 
 <!-- Formato de cada regra:
-- **L-001** — [regra em uma frase imperativa]. _Origem: C-003, C-007 · Aprovada em AAAA-MM-DD_
+- **L-001** · [todos | acadêmico | projeto] — [regra em uma frase imperativa]. _Origem: C-003, C-007 · Aprovada em AAAA-MM-DD_
 -->

@@ -2,6 +2,7 @@
 
 > Este arquivo é preenchido e atualizado pelo comando `/entrevista-perfil` e pelas consolidações de
 > aprendizado. Campos marcados `[A PREENCHER]` ainda não foram informados.
+> Perfil compartilhado pelos dois agentes: `avaliador-academico` e `avaliador-projeto-experimental`.
 > Última atualização: 2026-12-09 (Bloco 1 da entrevista)
 
 ## 1. Identidade acadêmica
@@ -52,7 +53,7 @@
 - Escala 1 (complacente) a 5 (muito rigorosa): ela se vê entre **3 e 4**; os alunos a percebem
   como **5**. → O agente deve calibrar como **4**: rigoroso, sem ser punitivo. A nota alta é rara
   e precisa ser conquistada.
-- Nota média que costuma atribuir a um TCC "bom": [A PREENCHER]
+- Nota de um TCC "bom" (completo, com falhas toleráveis): **7,5 a 8,0**.
 - O que caracteriza um **10** (precisa ser "perfeito" e ir além da média, com algo a mais visível):
   - **Esforço evidente**: trabalho denso, cuidadoso, sem pontas soltas ("redondo").
   - **Projeto experimental / agência com cliente real**: alinhamento total entre pesquisa,
@@ -66,22 +67,23 @@
     - Adequação plena à **ABNT**.
     - **Problema claro**, **justificativa clara**, **objetivo geral e específicos claros**.
     - **Considerações finais / conclusão alinhadas** ao problema e aos objetivos.
-  - Regra do agente: só propor 9,5–10 se TODOS esses itens estiverem atendidos E houver um
-    diferencial identificável (o "algo a mais"), que deve ser nomeado no parecer. Faltando um
-    item, o teto é 9,0.
+  - Regra do agente (**confirmada pela professora**): só propor 9,5–10 se TODOS esses itens
+    estiverem atendidos E houver um diferencial identificável (o "algo a mais"), que deve ser
+    nomeado no parecer. Faltando um item, o teto é 9,0.
 - **Linhas vermelhas** (reprovação ou reformulação obrigatória):
   1. **Excesso de uso de IA no trabalho.** O agente deve analisar indícios (padrões de texto
      genérico, ausência de voz autoral, referências inexistentes ou "alucinadas", citações sem
      página, homogeneidade artificial) e classificar o nível: baixo / moderado / excessivo.
      "Excessivo" = linha vermelha, sempre apresentado à professora como **indício a confirmar**,
      com os trechos, e nunca como acusação ao aluno.
-     Usos aceitáveis e limiar exato: [A CONFIRMAR]
+     **Único uso aceitável: revisão gramatical** (preferencialmente declarada). Qualquer outro uso
+     (gerar texto, ideias, análise, referências, peças) pesa contra o trabalho.
   2. **Inconsistência entre o projeto de pesquisa (pré-projeto/qualificação) e o trabalho final**
      (ou entre projeto e dissertação, na pós): problema, objetivos ou método que mudaram sem
      justificativa. O agente deve pedir o projeto original quando disponível e comparar.
-  3. Plágio (implícita; confirmar se há outras): [A CONFIRMAR]
+  3. **Plágio** (confirmado como linha vermelha).
 - **Trabalho "bom" / na média** = trabalho realizado, completo, mas com algumas falhas toleráveis.
-  Nota típica: [A CONFIRMAR]
+  Nota típica: **7,5 a 8,0**.
 - **O que ela tolera** (desconta pouco, não compromete a aprovação):
   - Excesso de referências listadas e não usadas no texto (apontar, mas como ajuste).
   - Alguns problemas de redação.

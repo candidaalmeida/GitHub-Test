@@ -15,7 +15,7 @@ Conduza uma entrevista com a professora para preencher `perfil/perfil-docente.md
 3. Depois de cada bloco, mostre como o trecho do perfil ficou e peça confirmação antes de gravar.
 4. Se ela colar pareceres antigos, anonimize (remova nomes de alunos, orientadores, instituição se
    ela pedir) e salve em `perfil/exemplos-calibracao/AAAA_tema-curto.md`, com a nota e a decisão.
-5. Se as respostas indicarem pesos diferentes da rubrica, proponha a alteração em `perfil/rubrica.md`
+5. Se as respostas indicarem pesos diferentes da rubrica, proponha a alteração na rubrica correspondente em `perfil/rubricas/`
    e só grave com aprovação.
 6. Atualize a data de "Última atualização" no perfil.
 7. Encerre resumindo o que mudou e o que ainda falta preencher.

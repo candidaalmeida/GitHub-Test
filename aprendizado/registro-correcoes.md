@@ -6,6 +6,7 @@
 
 <!-- Formato:
 ## C-001 · AAAA-MM-DD · [trabalho/identificador anonimizado]
+- **Agente**: acadêmico | projeto
 - **Categoria**: nota | critério | conteúdo da área | método | forma | tom | banca
 - **O agente disse**: ...
 - **A professora diz**: ...

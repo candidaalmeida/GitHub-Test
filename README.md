@@ -23,7 +23,7 @@ ao abrir este repositório, o Claude lê o `CLAUDE.md` e passa a ter os comandos
 ```
 
 1. **Perfil** (`perfil/perfil-docente.md`): quem você é, sua área, sua régua, seu tom. Preenchido por entrevista.
-2. **Rubrica** (`perfil/rubrica.md`): critérios e pesos — ajustáveis.
+2. **Rubricas** (`perfil/rubricas/`): uma para trabalhos acadêmicos (graduação, mestrado, doutorado), uma para agência experimental e uma para plano de negócios. Critérios e pesos podem ser ajustados.
 3. **Exemplos reais** (`perfil/exemplos-calibracao/`): seus pareceres antigos, anonimizados.
 4. **Correções** (`aprendizado/registro-correcoes.md`): cada vez que você discorda, o agente pergunta *por quê* e registra.
 5. **Lições consolidadas** (`aprendizado/licoes-consolidadas.md`): padrões recorrentes viram regras, **só com sua aprovação**. Elas têm prioridade sobre a rubrica.
@@ -46,7 +46,8 @@ Tudo fica em arquivos de texto versionados no git: dá para ver, editar à mão 
 
 ```
 CLAUDE.md                         instruções gerais do projeto
-.claude/agents/avaliador-tcc.md   o subagente avaliador
+.claude/agents/avaliador-academico.md            monografias, artigos, dissertações, teses
+.claude/agents/avaliador-projeto-experimental.md agência experimental e plano de negócios
 .claude/commands/                 os comandos /...
 perfil/                           sua régua (perfil, rubrica, exemplos)
 aprendizado/                      memória de aprendizado (correções, lições, calibração)

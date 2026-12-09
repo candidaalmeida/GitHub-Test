@@ -5,7 +5,8 @@ argument-hint: <trabalho em trabalhos/> <parecer/nota real dela>
 
 Calibração "às cegas": $ARGUMENTS
 
-1. **Sem ler o parecer/nota da professora**, peça ao subagente `avaliador-tcc` que avalie o trabalho.
+1. **Sem ler o parecer/nota da professora**, peça ao subagente adequado que avalie o trabalho (`avaliador-academico` ou
+   `avaliador-projeto-experimental`, conforme o tipo).
 2. Só então leia o parecer real dela e compare critério a critério: nota, decisão, problemas
    apontados por ela e não pelo agente (falsos negativos), apontados pelo agente e não por ela
    (falsos positivos), e diferenças de tom.
