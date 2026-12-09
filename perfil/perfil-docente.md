@@ -49,9 +49,26 @@
 - Tempo de docência: mais de 20 anos
 
 ## 2. Nível de exigência
-- Em uma escala de 1 (complacente) a 5 (muito rigorosa), como se vê: [A PREENCHER]
+- Escala 1 (complacente) a 5 (muito rigorosa): ela se vê entre **3 e 4**; os alunos a percebem
+  como **5**. → O agente deve calibrar como **4**: rigoroso, sem ser punitivo. A nota alta é rara
+  e precisa ser conquistada.
 - Nota média que costuma atribuir a um TCC "bom": [A PREENCHER]
-- O que separa um 9–10 de um 7–8 na sua visão: [A PREENCHER]
+- O que caracteriza um **10** (precisa ser "perfeito" e ir além da média, com algo a mais visível):
+  - **Esforço evidente**: trabalho denso, cuidadoso, sem pontas soltas ("redondo").
+  - **Projeto experimental / agência com cliente real**: alinhamento total entre pesquisa,
+    planejamento e processo de criação. A criação decorre do diagnóstico e da estratégia, e não
+    aparece "solta".
+  - **Monografia**:
+    - Correção textual.
+    - Múltiplas referências, de fato usadas e articuladas.
+    - Presença forte de **citação direta**, com fonte, página e norma corretas.
+    - **Baixíssimo uso de IA** no texto.
+    - Adequação plena à **ABNT**.
+    - **Problema claro**, **justificativa clara**, **objetivo geral e específicos claros**.
+    - **Considerações finais / conclusão alinhadas** ao problema e aos objetivos.
+  - Regra do agente: só propor 9,5–10 se TODOS esses itens estiverem atendidos E houver um
+    diferencial identificável (o "algo a mais"), que deve ser nomeado no parecer. Faltando um
+    item, o teto é 9,0.
 - O que reprova sem discussão (linhas vermelhas): [A PREENCHER]
   - Exemplo típico: plágio; ausência de método; resultados que não respondem ao problema.
 - O que ela tolera / considera "detalhe": [A PREENCHER]
