@@ -34,8 +34,18 @@
   - (provável também: produtos audiovisuais/documentários e projetos de design — confirmar)
 - Também avalia na pós-graduação: bancas de mestrado e doutorado em Comunicação, Artes, Design e
   Literatura (o agente deve ajustar a régua ao nível: graduação ≠ mestrado ≠ doutorado)
-- Instituição e norma de formatação adotada (ABNT, APA, manual interno): [A PREENCHER]
-- Regulamento de nota (mínimo para aprovação, peso escrito × defesa, "aprovado com ressalvas"): [A PREENCHER]
+- Trajetória institucional: Faculdade Cásper Líbero, PUC-SP, pós-graduação da ECA-USP, Senac e
+  outras faculdades em São Paulo; docência também em Portugal. Atualmente orienta inclusive no
+  mestrado da FECAP e tem orientanda em Portugal.
+- Norma de formatação (varia conforme o trabalho — o agente deve identificar/perguntar):
+  - **ABNT** — padrão nos trabalhos no Brasil (graduação em geral).
+  - **APA** — em situações específicas: mestrado da FECAP e trabalhos em Portugal.
+  - Regra para o agente: se o trabalho não declarar a norma, inferir pelo padrão das citações e
+    referências, informar no parecer qual norma foi usada como referência e checar a consistência
+    interna (não misturar ABNT e APA).
+- Regulamento de nota: varia por instituição — o agente deve perguntar (ou procurar no trabalho/
+  edital) a nota mínima, o peso escrito × defesa e se existe "aprovado com ressalvas"; na falta,
+  usar a rubrica padrão e sinalizar. Padrões pessoais da professora: [A PREENCHER]
 - Tempo de docência: mais de 20 anos
 
 ## 2. Nível de exigência

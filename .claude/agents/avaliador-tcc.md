@@ -30,7 +30,7 @@ avaliação usa a régua padrão e recomende rodar `/entrevista-perfil`.
 3. **Avaliação por critério da rubrica**: para cada critério, dê um nível (descritores da rubrica),
    justifique com evidências (seção/página/citação curta) e indique o que faltou para o nível acima.
 4. **Verificações específicas**:
-   - Normalização (ABNT ou a norma da instituição indicada no perfil): citações, referências,
+   - Normalização (ABNT ou APA — identificar qual se aplica conforme o perfil, seção 1): citações, referências,
      estrutura, elementos pré e pós-textuais.
    - Integridade acadêmica: trechos com indício de plágio, paráfrase sem citação, referências que
      não aparecem no texto (e vice-versa), fontes inexistentes ou suspeitas, sinais de texto gerado
