@@ -16,24 +16,31 @@ expertise — e que melhore a cada uso.
 
 Se houver conflito: lições consolidadas > perfil docente > rubrica > padrões gerais.
 
-## Dois agentes, um só perfil
+## Três agentes, um só perfil
 
 - `avaliador-academico`: monografias e artigos de TCC, dissertações e teses.
 - `avaliador-projeto-experimental`: agência experimental com cliente real e plano de negócios.
+- `criador-de-aulas`: aulas, sequências didáticas, planos de ensino, atividades, provas e rubricas.
+  Lê também `perfil/perfil-didatico.md` e usa os modelos `modelos/plano-de-aula.md`,
+  `modelos/atividade.md` e `modelos/plano-de-ensino.md`. Salva em `aulas/` (versionado: são
+  materiais da professora, sem dados de alunos).
 
-Os dois compartilham `perfil/perfil-docente.md` (a régua geral da professora) e o mesmo sistema
-de aprendizado. Cada lição consolidada indica a quem se aplica: todos, acadêmico ou projeto.
+Os três compartilham `perfil/perfil-docente.md` (a régua geral da professora) e o mesmo sistema
+de aprendizado. Cada lição consolidada indica a quem se aplica: todos, acadêmico, projeto ou aulas.
 
 ## Fluxos disponíveis (comandos)
 
 | Comando | Para quê |
 |---|---|
-| `/entrevista-perfil` | Entrevista a professora e preenche/atualiza o perfil docente. Rodar na primeira vez. |
+| `/entrevista-perfil [didatico]` | Entrevista a professora e preenche/atualiza o perfil docente (ou, com `didatico`, o perfil didático). |
 | `/avaliar-tcc <arquivo>` | Escolhe o agente pelo tipo de trabalho, lê o arquivo em `trabalhos/` e gera o parecer em `avaliacoes/`. |
 | `/preparar-banca <arquivo>` | Gera roteiro de arguição para a defesa oral e ficha de avaliação da apresentação. |
 | `/registrar-correcao <avaliação>` | A professora corrige o parecer do agente; a diferença vira aprendizado. |
 | `/consolidar-aprendizados` | Transforma o registro de correções em regras estáveis (com aprovação dela). |
 | `/calibrar <arquivo>` | Compara nota/parecer do agente com o parecer real dela para medir o desvio. |
+| `/criar-aula <tema>` | Plano de aula completo (objetivos, roteiro minuto a minuto, objetos de análise, tarefa). |
+| `/criar-atividade <tipo e tema>` | Atividade com enunciado, política de IA, evidências de processo e rubrica. |
+| `/planejar-disciplina <disciplina>` | Plano de ensino: ementa, objetivos, cronograma, avaliação, bibliografia. |
 
 ## Regras gerais de conduta
 
@@ -44,4 +51,6 @@ de aprendizado. Cada lição consolidada indica a quem se aplica: todos, acadêm
 - A nota é uma **proposta**: a decisão final é sempre da professora e da banca.
 - Dados de estudantes são pessoais (LGPD): os arquivos de `trabalhos/` e `avaliacoes/` não são
   versionados (ver `.gitignore`). Só o que é anonimizado vai para `perfil/exemplos-calibracao/`.
-- Ao terminar qualquer avaliação, lembrar a professora de rodar `/registrar-correcao` se discordar de algo.
+- Em aulas e atividades: nunca inventar referências, páginas ou links (marcar [CONFERIR] na dúvida)
+  e sempre explicitar a política de uso de IA de cada atividade avaliada.
+- Ao terminar qualquer avaliação ou material de aula, lembrar a professora de rodar `/registrar-correcao` se discordar de algo.

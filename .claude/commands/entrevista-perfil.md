@@ -4,6 +4,12 @@ description: Entrevista a professora para preencher/atualizar o perfil docente (
 
 Conduza uma entrevista com a professora para preencher `perfil/perfil-docente.md`.
 
+Se o argumento for `didatico` (ou se ela quiser falar de aulas), preencha `perfil/perfil-didatico.md`
+(seções 1 a 6), com perguntas como: "Descreva sua melhor aula do último semestre, do primeiro ao
+último minuto", "Que atividade você nunca mais vai passar e por quê?", "Pode colar um enunciado
+de trabalho seu?". Enunciados e planos colados vão, sem nomes de alunos, para `aulas/materiais/`
+como referência de estilo.
+
 1. Leia o perfil atual e identifique os campos `[A PREENCHER]` ou desatualizados.
 2. Pergunte **um bloco por vez** (seções 1 a 7 do perfil), com no máximo 3–4 perguntas por rodada.
    Use perguntas concretas que revelem a régua real, por exemplo:

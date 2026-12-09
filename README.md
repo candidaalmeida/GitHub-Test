@@ -42,16 +42,34 @@ Tudo fica em arquivos de texto versionados no git: dá para ver, editar à mão 
    - **`/registrar-correcao avaliacoes/<parecer>.md`** → sempre que discordar
    - **`/consolidar-aprendizados`** → a cada ~5 correções, ou ao fim do semestre
 
+## Criação de aulas e atividades
+
+O agente **`criador-de-aulas`** prepara materiais didáticos com a mesma régua usada nas bancas:
+teoria aplicada a objetos reais, rigor conceitual (Peirce sem misturas não declaradas), atividades
+que exigem processo e voz autoral (resistentes ao uso indevido de IA) e ponte explícita com os
+critérios do TCC.
+
+- **`/entrevista-perfil didatico`** → preenche `perfil/perfil-didatico.md` (formato de aula, métodos, repertório, avaliação, tom)
+- **`/planejar-disciplina "Semiótica Aplicada, PP, 4º semestre, 72h"`** → plano de ensino com cronograma
+- **`/criar-aula "ícone, índice e símbolo na publicidade, 100 min"`** → plano de aula minuto a minuto
+- **`/criar-atividade "briefing de identidade visual para ONG, em grupo"`** → enunciado + rubrica + política de IA
+
+Os materiais ficam em `aulas/disciplinas/<disciplina>/` (versionados). Correções feitas pela
+professora entram no mesmo ciclo de aprendizado (`/registrar-correcao` → `/consolidar-aprendizados`),
+com lições marcadas como "aulas".
+
 ## Estrutura
 
 ```
 CLAUDE.md                         instruções gerais do projeto
 .claude/agents/avaliador-academico.md            monografias, artigos, dissertações, teses
 .claude/agents/avaliador-projeto-experimental.md agência experimental e plano de negócios
+.claude/agents/criador-de-aulas.md               aulas, atividades e planos de ensino
 .claude/commands/                 os comandos /...
 perfil/                           sua régua (perfil, rubrica, exemplos)
 aprendizado/                      memória de aprendizado (correções, lições, calibração)
-modelos/                          modelos de parecer e de roteiro de banca
+modelos/                          modelos de parecer, roteiro de banca, plano de aula, atividade e plano de ensino
+aulas/                            planos de ensino, aulas e atividades geradas (versionado)
 trabalhos/                        TCCs a avaliar (NÃO versionado — LGPD)
 avaliacoes/                       pareceres gerados (NÃO versionado — LGPD)
 ```

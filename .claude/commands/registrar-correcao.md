@@ -1,9 +1,14 @@
 ---
 description: Registra onde a professora discordou do agente, para o agente aprender com ela
-argument-hint: <parecer em avaliacoes/> [comentários livres da professora]
+argument-hint: <parecer em avaliacoes/ ou material em aulas/> [comentários livres da professora]
 ---
 
-A professora vai corrigir uma avaliação do agente. Parecer/correções: $ARGUMENTS
+A professora vai corrigir uma avaliação ou um material de aula do agente. Arquivo/correções: $ARGUMENTS
+
+Se o arquivo for de `aulas/` (agente "aulas"), troque as perguntas do passo 1 por: os objetivos
+estão no nível certo? O tempo é realista? A atividade é a que ela passaria? A rubrica pesa o que
+ela pesa? O tom dos enunciados soa como ela? Os passos 4 e 5 (nota e calibração) não se aplicam;
+no lugar do passo 5, guarde a versão corrigida por ela no próprio arquivo em `aulas/`.
 
 1. Leia o parecer indicado. Se ela não disse o que discorda, pergunte de forma objetiva:
    - A nota está certa? Se não, qual seria a dela?

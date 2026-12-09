@@ -6,8 +6,8 @@
 
 <!-- Formato:
 ## C-001 · AAAA-MM-DD · [trabalho/identificador anonimizado]
-- **Agente**: acadêmico | projeto
-- **Categoria**: nota | critério | conteúdo da área | método | forma | tom | banca
+- **Agente**: acadêmico | projeto | aulas
+- **Categoria**: nota | critério | conteúdo da área | método | forma | tom | banca | didática | atividade
 - **O agente disse**: ...
 - **A professora diz**: ...
 - **Por quê (nas palavras dela)**: ...
