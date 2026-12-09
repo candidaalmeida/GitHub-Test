@@ -1,0 +1,8 @@
+# Trabalhos de alunos e pareceres individuais contêm dados pessoais (LGPD): não versionar.
+trabalhos/*
+!trabalhos/.gitkeep
+avaliacoes/*
+!avaliacoes/.gitkeep
+
+.DS_Store
+*.tmp
