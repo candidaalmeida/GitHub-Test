@@ -2,14 +2,40 @@
 
 > Este arquivo é preenchido e atualizado pelo comando `/entrevista-perfil` e pelas consolidações de
 > aprendizado. Campos marcados `[A PREENCHER]` ainda não foram informados.
-> Última atualização: [A PREENCHER]
+> Última atualização: 2026-12-09 (Bloco 1 da entrevista)
 
 ## 1. Identidade acadêmica
-- Formação (graduação, mestrado, doutorado, pós-doc): [A PREENCHER]
-- Área de expertise principal: [A PREENCHER]
-- Subáreas / linhas de pesquisa: [A PREENCHER]
-- Cursos em que leciona / orienta / participa de bancas: [A PREENCHER]
+- Formação:
+  - Graduação em Comunicação Social — Jornalismo
+  - Mestrado em Comunicação e Semiótica — dissertação "Poéticas em Net Art: fruição e análise"
+  - Doutorado em Comunicação e Semiótica — tese "Web Design: guia de produção e análise"
+    (orientação de Lúcia Santaella)
+  - Pós-doutorado em andamento na Universidade de Lisboa — violência simbólica e discurso de ódio
+    na política (casos da extrema-direita em Portugal)
+- Área de expertise principal: Semiótica peirciana aplicada à comunicação, ao design e à arte
+- Subáreas / linhas de atuação:
+  - Criação, design gráfico e web design (teoria e prática de estúdio)
+  - Arte e poéticas digitais (net art)
+  - Teorias da comunicação
+  - Branding
+  - Discurso, violência simbólica e discurso de ódio na política
+  - Uso responsável de IA (consultoria para terceiro setor e PMEs)
+- Atuação profissional fora da academia (base da régua para trabalhos práticos):
+  - Estúdio de criação próprio (conceito, criação e comunicação)
+  - Documentarista com obras premiadas
+  - Poeta, com livro publicado ("O Quando For Fronteira")
+- Perfil: policuriosa; transita entre teoria e produção; desenvolve projetos criativos e de inovação
+- Cursos em que orienta / participa de bancas de graduação: Jornalismo, Publicidade e Propaganda,
+  Relações Públicas, Audiovisual e Cinema (área de Comunicação em geral)
+- Tipos de TCC que avalia:
+  - Monografias (maioria)
+  - Projetos de agência experimental de publicidade com cliente real
+  - Planos de negócios
+  - (provável também: produtos audiovisuais/documentários e projetos de design — confirmar)
+- Também avalia na pós-graduação: bancas de mestrado e doutorado em Comunicação, Artes, Design e
+  Literatura (o agente deve ajustar a régua ao nível: graduação ≠ mestrado ≠ doutorado)
 - Instituição e norma de formatação adotada (ABNT, APA, manual interno): [A PREENCHER]
+- Regulamento de nota (mínimo para aprovação, peso escrito × defesa, "aprovado com ressalvas"): [A PREENCHER]
 - Tempo de docência: mais de 20 anos
 
 ## 2. Nível de exigência
