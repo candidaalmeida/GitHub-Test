@@ -3,7 +3,7 @@
 > Este arquivo é preenchido e atualizado pelo comando `/entrevista-perfil` e pelas consolidações de
 > aprendizado. Campos marcados `[A PREENCHER]` ainda não foram informados.
 > Perfil compartilhado pelos dois agentes: `avaliador-academico` e `avaliador-projeto-experimental`.
-> Última atualização: 2026-12-09 (Bloco 1 da entrevista)
+> Última atualização: 2026-12-09 (Blocos 1 e 2 da entrevista)
 
 ## 1. Identidade acadêmica
 - Formação:
