@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de Medicina Chinesa</title>
+<meta name="claude:search" content="Curso introdutório de Medicina Tradicional Chinesa em formato de app para celular, com seis módulos navegáveis: fundamentos, causas das doenças, diagnóstico pela língua e pelo pulso, terapias e uma análise crítica do O-Ring. Cada módulo tem quiz interativo e o progresso fica marcado. Visual em vermelho e tinta com o ciclo dos Cinco Elementos ilustrado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1613,#f3ede6);--soft:light-dark(#6a5f57,#b8ada3);--red:#b3261e;--redd:light-dark(#b3261e,#7d1a15);--gold:#f2c230;--card:light-dark(#f6f1ec,#221d19);--line:light-dark(#e6ddd4,#3a322c);--ok:light-dark(#1f7a4f,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:24px;margin-top:1.4em}h3{font-size:18px;margin-top:1.2em}
+p,li{max-width:68ch}a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header.hero{background:var(--redd);color:#fff}
+.hero p{color:#ffe9e5;margin:.2em 0 0}
+.hero .wrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#elems{width:100%;max-width:420px;justify-self:center;display:block}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.mods{display:grid;gap:12px;list-style:none;padding:0;margin:0}
+.mods a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:14px;background:var(--card);text-decoration:none;min-height:64px}
+.mods b{font-family:Sora,sans-serif;font-size:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.mods small{display:block;color:var(--soft);font-size:14px}
+.mods .done b{background:var(--ok)}
+.chk{font-size:14px;color:var(--ok);font-weight:600}
+.warn{background:var(--card);border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;margin:16px 0}
+.note{border-left-color:var(--red)}
+.top{position:sticky;top:0;z-index:5;background:var(--redd);color:#fff;display:flex;align-items:center;gap:8px;padding:8px max(5vw,8px)}
+.top a{color:#fff;text-decoration:none;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:22px}
+.top span{font-family:Sora,sans-serif;font-weight:600;font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-weight:500}
+.el{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.el div{padding:12px;border-radius:12px;background:var(--card);border-top:6px solid var(--c);font-size:14px;line-height:1.45}
+.el strong{font-family:Sora,sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.tongue{width:100%;max-width:300px;display:block;margin:12px auto}
+.quiz{background:var(--card);border-radius:16px;padding:16px;margin-top:28px}
+.q{margin:16px 0}.q p{font-weight:600;margin:0 0 8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:600}
+.q button.w{border-color:var(--bad);color:var(--bad)}
+.q .fb{font-size:15px;color:var(--soft);margin-top:6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{font:600 16px Inter,sans-serif;background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px 18px;min-height:48px;width:100%;margin-top:16px;cursor:pointer}
+.main.ok{background:var(--ok)}
+.pager{display:flex;gap:10px;margin-top:20px}.pager a{flex:1;text-align:center;padding:12px;border-radius:12px;background:var(--card);text-decoration:none;font-weight:600;min-height:44px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{display:grid;place-items:center;gap:2px;padding:8px 4px;min-height:60px;text-decoration:none;color:var(--soft);font-size:13px}
+nav.tabs a.on{color:var(--red);font-weight:600}
+nav.tabs svg{width:24px;height:24px}
+.gl dt{font-weight:600;font-family:Sora,sans-serif;margin-top:10px}.gl dd{margin:0 0 6px;color:var(--soft)}
+#gs{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section id="v-inicio">
+<header class="hero band"><div class="wrap">
+<div><h1>Medicina Chinesa, do zero</h1>
+<p>Seis módulos curtos: fundamentos, diagnóstico tradicional, terapias e pensamento crítico.</p></div>
+<svg id="elems" viewBox="0 0 400 380" role="img" aria-label="Ciclo dos Cinco Elementos: Madeira gera Fogo, Fogo gera Terra, Terra gera Metal, Metal gera Água, Água gera Madeira. As linhas internas mostram o ciclo de controle."></svg>
+<div><strong id="pt">0 de 6 módulos concluídos</strong><div class="bar"><i id="pb"></i></div></div>
+</div></header>
+<div class="band"><div class="wrap">
+<div class="warn"><strong>Curso de base conceitual.</strong> Ele não habilita a atender pacientes e não substitui avaliação médica. Sintomas novos, fortes ou persistentes pedem um médico.</div>
+<h2>Módulos</h2>
+<ul class="mods" id="ml"></ul>
+</div></div>
+</section>
+
+<section id="v-mod" hidden>
+<div class="top"><a href="#inicio" aria-label="Voltar ao início">‹</a><span id="mt"></span></div>
+<div class="band"><div class="wrap" id="mc"></div></div>
+</section>
+
+<section id="v-glossario" hidden>
+<div class="top"><a href="#inicio" aria-label="Voltar ao início">‹</a><span>Glossário</span></div>
+<div class="band"><div class="wrap">
+<h1>Glossário</h1>
+<input id="gs" type="search" placeholder="Buscar termo (ex.: Qi, saburra, Shen)" aria-label="Buscar no glossário">
+<dl class="gl" id="gl"></dl>
+</div></div>
+</section>
+
+<nav class="tabs" aria-label="Navegação">
+<a href="#inicio" id="t-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+<a href="#m1" id="t-mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5"/></svg><span id="tl">Começar</span></a>
+<a href="#glossario" id="t-glossario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Glossário</a>
+</nav>
+
+<script>
+{
+const M=[
+{t:"A visão de mundo da MTC",s:"Qi, Yin-Yang, Cinco Elementos, meridianos",h:`
+<h1>A visão de mundo da MTC</h1>
+<p>A Medicina Tradicional Chinesa reúne mais de 2 mil anos de tradição. A versão ensinada hoje foi sistematizada na China a partir dos anos 1950. Clássicos de referência: o <em>Huangdi Neijing</em> (teoria básica), o <em>Shanghan Lun</em> (fitoterapia e padrões) e o <em>Nanjing</em> (pulsos e meridianos).</p>
+<p>É um <strong>modelo funcional e simbólico</strong>, não anatômico. "Fígado", na MTC, é um conjunto de funções: armazenar o sangue, fazer o Qi fluir, relacionar-se com a raiva e com os tendões.</p>
+<h2>Qi, o sopro vital</h2>
+<p>Cinco funções clássicas: <strong>impulsionar</strong> (movimento), <strong>aquecer</strong>, <strong>proteger</strong> (Wei Qi, a defesa), <strong>conter</strong> (manter sangue e líquidos no lugar) e <strong>transformar</strong> (digestão e metabolismo).</p>
+<h2>Yin e Yang</h2>
+<div class="scroll"><table><thead><tr><th>Yin</th><th>Yang</th></tr></thead><tbody>
+<tr><td>frio, umidade, repouso</td><td>calor, secura, movimento</td></tr>
+<tr><td>interior, baixo, noite</td><td>exterior, alto, dia</td></tr>
+<tr><td>substância (sangue, líquidos)</td><td>função (Qi, atividade)</td></tr></tbody></table></div>
+<p>Quatro relações: <strong>oposição</strong>, <strong>interdependência</strong>, <strong>consumo mútuo</strong> (um cresce, o outro diminui) e <strong>transformação</strong> (no extremo, um vira o outro). Saúde é equilíbrio dinâmico.</p>
+<h2>Os Cinco Elementos</h2>
+<div class="el">
+<div style="--c:#2e8b57"><strong>Madeira</strong>Fígado e Vesícula Biliar · raiva · tendões · olhos · primavera · ácido</div>
+<div style="--c:#d7261e"><strong>Fogo</strong>Coração e Intestino Delgado · alegria excessiva · vasos · língua · verão · amargo</div>
+<div style="--c:#d9a400"><strong>Terra</strong>Baço-Pâncreas e Estômago · preocupação · músculos · boca · fim do verão · doce</div>
+<div style="--c:#9aa0a6"><strong>Metal</strong>Pulmão e Intestino Grosso · tristeza · pele · nariz · outono · picante</div>
+<div style="--c:#1f4e8c"><strong>Água</strong>Rim e Bexiga · medo · ossos · ouvidos · inverno · salgado</div>
+</div>
+<p><strong>Ciclo de geração</strong> (mãe gera filho): Madeira → Fogo → Terra → Metal → Água → Madeira.<br><strong>Ciclo de controle</strong>: Madeira controla Terra, Terra controla Água, Água controla Fogo, Fogo controla Metal, Metal controla Madeira.</p>
+<h2>Substâncias fundamentais</h2>
+<ul><li><strong>Qi</strong>: função e movimento.</li><li><strong>Xue</strong> (Sangue): nutre, umedece e abriga a mente.</li><li><strong>Jing</strong> (Essência): herança constitucional, guardada no Rim.</li><li><strong>Shen</strong> (Mente): consciência, abriga-se no Coração.</li><li><strong>Jin Ye</strong>: líquidos corporais.</li></ul>
+<h2>Meridianos</h2>
+<p>São 12 meridianos principais e 8 extraordinários (os mais citados: <strong>Ren Mai</strong>, na linha média anterior, e <strong>Du Mai</strong>, na posterior), com cerca de 361 pontos clássicos. Exemplos: <strong>IG4</strong> (Hegu), <strong>E36</strong> (Zusanli), <strong>PC6</strong> (Neiguan), <strong>F3</strong> (Taichong), <strong>BP6</strong> (Sanyinjiao).</p>
+<div class="warn note"><strong>Nota científica:</strong> não há demonstração anatômica ou fisiológica de Qi ou de meridianos como estruturas físicas. Leia-os como um mapa clínico tradicional.</div>`,
+q:[["Qual elemento corresponde ao Pulmão?",["Madeira","Metal","Água"],1,"Pulmão e Intestino Grosso pertencem ao Metal."],
+["No ciclo de controle, a Madeira controla:",["a Terra","o Fogo","o Metal"],0,"Madeira controla Terra (as raízes seguram o solo)."],
+["Qual NÃO é uma das cinco funções do Qi?",["Aquecer","Conter","Esfriar"],2,"As funções são impulsionar, aquecer, proteger, conter e transformar."]]},
+
+{t:"Como a MTC explica o adoecer",s:"Fatores externos, emoções e padrões",h:`
+<h1>Como a MTC explica o adoecer</h1>
+<h2>Seis fatores externos</h2>
+<p>Vento, Frio, Calor de Verão, Umidade, Secura e Fogo. Exemplo: o resfriado com calafrio, ausência de suor e dor no corpo é lido como "Vento-Frio" invadindo o exterior.</p>
+<h2>Sete emoções</h2>
+<p>Raiva, alegria excessiva, preocupação, pensamento obsessivo, tristeza, medo e choque. Em excesso, cada uma lesa o órgão do seu elemento.</p>
+<h2>Causas nem internas nem externas</h2>
+<p>Constituição, alimentação irregular, excesso de trabalho, sedentarismo, traumas e parasitas.</p>
+<h2>Padrões (Bian Zheng)</h2>
+<p>A MTC não trata o diagnóstico ocidental diretamente: ela identifica padrões.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Padrão</th><th>Sinais típicos</th></tr></thead><tbody>
+<tr><td>Estagnação do Qi do Fígado</td><td>irritabilidade, suspiros, distensão nas costelas, TPM, pulso em corda</td></tr>
+<tr><td>Deficiência do Qi do Baço</td><td>cansaço, fezes amolecidas, pouco apetite, língua pálida com marcas de dentes</td></tr>
+<tr><td>Deficiência de Yin do Rim</td><td>calor noturno, suor à noite, boca seca, língua vermelha sem saburra</td></tr>
+<tr><td>Deficiência de Sangue do Coração</td><td>palpitação, insônia, memória fraca, face pálida</td></tr></tbody></table></div>`,
+q:[["Pessoa estressada, irritada, que suspira muito e tem cólica pré-menstrual. Qual padrão?",["Deficiência do Qi do Baço","Estagnação do Qi do Fígado","Deficiência de Yin do Rim"],1,"Irritabilidade, suspiros e TPM são o quadro clássico da estagnação do Qi do Fígado."],
+["Resfriado com calafrio e sem suor é lido como:",["Vento-Frio","Calor de Verão","Secura"],0,"Calafrio forte sem suor indica Vento-Frio no exterior."],
+["Cansaço, fezes moles e marcas de dentes na língua sugerem:",["Deficiência do Qi do Baço","Estagnação do Qi do Fígado","Deficiência de Sangue do Coração"],0,"O Baço transforma os alimentos; sua fraqueza gera cansaço e Umidade."]]},
+
+{t:"O diagnóstico tradicional",s:"Língua, pulso, Dez Perguntas, Oito Princípios",h:`
+<h1>O diagnóstico tradicional</h1>
+<p>Os <strong>Quatro Exames</strong> (Si Zhen) são o diagnóstico legítimo da tradição: inspeção, ausculta e olfação, interrogatório e palpação.</p>
+<h2>1. Inspeção e o mapa da língua</h2>
+<svg class="tongue" viewBox="0 0 200 250" role="img" aria-label="Mapa da língua: ponta corresponde a Coração e Pulmão, laterais a Fígado e Vesícula Biliar, centro a Baço e Estômago, raiz a Rim e Bexiga.">
+<path d="M30 20 Q100 0 170 20 Q190 120 150 200 Q100 260 50 200 Q10 120 30 20Z" fill="#e88a8a" stroke="#b3261e" stroke-width="3"/>
+<path d="M45 30 Q100 15 155 30 L150 70 Q100 60 50 70Z" fill="#c96b6b"/>
+<path d="M40 75 Q35 140 60 190 L75 180 Q60 130 62 78Z M160 75 Q165 140 140 190 L125 180 Q140 130 138 78Z" fill="#d97a7a"/>
+<ellipse cx="100" cy="190" rx="28" ry="22" fill="#d06060"/>
+<g font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#2a0f0d" text-anchor="middle">
+<text x="100" y="48">Rim · Bexiga</text><text x="100" y="62" font-size="10" font-weight="400">raiz</text>
+<text x="100" y="125">Baço</text><text x="100" y="140">Estômago</text>
+<text x="100" y="188" font-size="11">Coração</text><text x="100" y="201" font-size="11">Pulmão</text>
+<text x="40" y="240" text-anchor="start" fill="currentColor">↑ ponta</text>
+</g>
+<g font-family="Inter,sans-serif" font-size="11" fill="#2a0f0d" font-weight="600"><text x="52" y="120" transform="rotate(-80 52 120)">Fígado</text><text x="150" y="105" transform="rotate(80 150 105)">Vesícula</text></g>
+</svg>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspecto</th><th>Observação</th><th>Leitura tradicional</th></tr></thead><tbody>
+<tr><td>Cor</td><td>pálida / vermelha / arroxeada</td><td>deficiência ou Frio / Calor / estase de Sangue</td></tr>
+<tr><td>Forma</td><td>inchada com marcas de dentes / fina</td><td>Umidade, Baço fraco / falta de Sangue ou de Yin</td></tr>
+<tr><td>Saburra</td><td>branca / amarela / ausente / grossa</td><td>Frio / Calor / falta de Yin / Umidade</td></tr>
+<tr><td>Fissuras</td><td>central / dispersas</td><td>Estômago / deficiência de Yin</td></tr></tbody></table></div>
+<p><strong>Como observar:</strong> luz natural, de manhã, antes de escovar a língua e longe de café ou beterraba. Língua relaxada, por no máximo 15 segundos. Observe também o Shen (brilho dos olhos) e a cor da face.</p>
+<h2>2. Ausculta e olfação</h2>
+<p>Voz forte ou fraca, respiração, tosse; odores azedos, pútridos ou adocicados.</p>
+<h2>3. As Dez Perguntas</h2>
+<ol class="steps"><li>Frio e calor</li><li>Transpiração</li><li>Cabeça e corpo (dores)</li><li>Fezes e urina</li><li>Alimentação, sede e paladar</li><li>Tórax e abdome</li><li>Ouvidos e olhos</li><li>Sono</li><li>Ginecologia</li><li>Histórico e emoções</li></ol>
+<h2>4. Palpação do pulso</h2>
+<p>Na artéria radial, em três posições por punho e três profundidades.</p>
+<div class="scroll"><table><thead><tr><th>Posição</th><th>Esquerdo</th><th>Direito</th></tr></thead><tbody>
+<tr><td>Cun (distal)</td><td>Coração</td><td>Pulmão</td></tr>
+<tr><td>Guan (média)</td><td>Fígado</td><td>Baço-Estômago</td></tr>
+<tr><td>Chi (proximal)</td><td>Rim Yin</td><td>Rim Yang</td></tr></tbody></table></div>
+<p>Pulsos para começar: <strong>superficial</strong> (exterior), <strong>profundo</strong> (interior), <strong>lento</strong> (Frio), <strong>rápido</strong> (Calor), <strong>vazio</strong> (deficiência), <strong>cheio</strong> (excesso), <strong>em corda</strong> (Fígado, dor), <strong>escorregadio</strong> (Umidade, gravidez), <strong>fino</strong> (falta de Sangue ou de Yin).</p>
+<div class="warn"><strong>Confiabilidade:</strong> praticantes diferentes muitas vezes leem pulso e língua de formas diferentes na mesma pessoa. Use os Quatro Exames em conjunto, nunca um sinal isolado.</div>
+<h2>Os Oito Princípios</h2>
+<p>Tudo é organizado em quatro eixos: <strong>Interior / Exterior · Frio / Calor · Deficiência / Excesso · Yin / Yang</strong>.</p>
+<p><strong>Exemplo:</strong> cansaço, fezes moles, membros frios, língua pálida e inchada, pulso profundo e fraco → Interior, Frio, Deficiência, Yin → <em>deficiência do Yang do Baço</em>.</p>
+<div class="warn note"><strong>Exercício de 14 dias:</strong> fotografe sua língua toda manhã e anote sono, digestão, energia e humor. Depois aplique os Oito Princípios aos seus registros.</div>`,
+q:[["Língua vermelha, sem saburra, com suor noturno indica Calor por:",["Excesso","Deficiência de Yin","Umidade"],1,"Ausência de saburra e suor noturno indicam falta de Yin, não excesso de Yang."],
+["No punho esquerdo, a posição Guan (média) corresponde a:",["Coração","Fígado","Pulmão"],1,"Esquerdo: Coração, Fígado e Rim; direito: Pulmão, Baço e Rim."],
+["A ponta da língua reflete:",["Rim e Bexiga","Coração e Pulmão","Fígado"],1,"A ponta é a região superior do corpo: Coração e Pulmão."]]},
+
+{t:"Técnicas e terapias",s:"Acupuntura, moxa, ventosa, ervas, Qigong",h:`
+<h1>Técnicas e terapias</h1>
+<p>Para cada terapia: o que é, o que a evidência científica indica e os cuidados.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Terapia</th><th>O que é</th><th>Evidência</th><th>Cuidados</th></tr></thead><tbody>
+<tr><td>Acupuntura</td><td>agulhas finas em pontos</td><td>mais consistente para dor crônica (lombar, cervical, joelho), cefaleia tensional, prevenção de enxaqueca e náusea; parte do efeito aparece também com agulha simulada</td><td>só com profissional habilitado; agulhas descartáveis</td></tr>
+<tr><td>Auriculoterapia</td><td>pontos na orelha</td><td>limitada; muito usada no SUS para ansiedade e dor</td><td>baixo risco com sementes</td></tr>
+<tr><td>Moxabustão</td><td>calor da artemísia</td><td>fraca; estudos sobre bebê pélvico (B67)</td><td>risco de queimadura</td></tr>
+<tr><td>Ventosaterapia</td><td>copos com pressão negativa</td><td>fraca a moderada para dor muscular</td><td>evitar com anticoagulantes e em pele lesionada</td></tr>
+<tr><td>Gua Sha</td><td>raspagem da pele</td><td>preliminar para dor cervical</td><td>mesmos cuidados da ventosa</td></tr>
+<tr><td>Tuiná</td><td>massagem terapêutica chinesa</td><td>semelhante a outras massagens</td><td>evitar sobre fraturas e trombose</td></tr>
+<tr><td>Fitoterapia</td><td>fórmulas de ervas</td><td>variável conforme a fórmula</td><td><strong>risco real</strong>: interações, toxicidade, metais pesados; só com profissional e avisando o médico</td></tr>
+<tr><td>Dietoterapia</td><td>alimentos por natureza e sabor</td><td>pouco estudada como sistema</td><td>não substitui nutricionista</td></tr>
+<tr><td>Qigong e Tai Chi</td><td>movimento, respiração e atenção</td><td>boa para equilíbrio, quedas em idosos, qualidade de vida e dor</td><td>seguro: a melhor porta de entrada</td></tr></tbody></table></div>
+<h2>Autocuidado: três pontos para começar</h2>
+<p>Pressão firme por 1 a 2 minutos.</p>
+<ol class="steps">
+<li><strong>PC6, Neiguan</strong>: três dedos acima da prega do punho, entre os tendões. Náusea e ansiedade.</li>
+<li><strong>IG4, Hegu</strong>: no dorso da mão, entre polegar e indicador. Dor de cabeça. <strong>Contraindicado na gestação.</strong></li>
+<li><strong>E36, Zusanli</strong>: quatro dedos abaixo da patela, um dedo para fora da tíbia. Energia e digestão.</li></ol>
+<p>Prática diária sugerida: os <strong>Oito Brocados</strong> (Ba Duan Jin) do Qigong, de 10 a 15 minutos.</p>`,
+q:[["Qual terapia tem o maior risco de interação com medicamentos?",["Tai Chi","Fitoterapia chinesa","Auriculoterapia"],1,"Ervas podem interagir com remédios como a varfarina e algumas são tóxicas."],
+["Qual ponto é contraindicado na gestação?",["IG4 (Hegu)","PC6 (Neiguan)","E36 (Zusanli)"],0,"O IG4 é tradicionalmente evitado na gravidez."],
+["Para qual uso a acupuntura tem evidência mais consistente?",["Curar câncer","Dor crônica","Substituir vacinas"],1,"Dor crônica, cefaleia e náusea são as indicações mais estudadas."]]},
+
+{t:"BDORT e O-Ring",s:"O que é e por que não é diagnóstico",h:`
+<h1>BDORT e O-Ring</h1>
+<div class="warn note">Este módulo explica o teste por completo, mas <strong>não o ensina como diagnóstico</strong>: ele não funciona para isso, e confiar nele pode atrasar o tratamento de doenças graves.</div>
+<h2>O que é</h2>
+<p>O <strong>Bi-Digital O-Ring Test</strong> foi criado nos anos 1970 e 1980 pelo médico japonês Yoshiaki Omura, em Nova York. É uma variante da <strong>cinesiologia aplicada</strong> (o "teste muscular").</p>
+<p><strong>Como é feito:</strong> o paciente une o polegar a outro dedo formando um "O". O examinador tenta abrir o anel enquanto o paciente segura uma substância ou enquanto se toca uma região do corpo. Se o anel abre, haveria doença ou incompatibilidade; se resiste, estaria tudo bem.</p>
+<h2>Por que não é confiável</h2>
+<ol class="steps">
+<li><strong>Efeito ideomotor:</strong> movimentos pequenos e inconscientes guiados pela expectativa, o mesmo mecanismo do pêndulo e da tábua Ouija. A força usada não é medida.</li>
+<li><strong>Falha em testes cegos:</strong> quando ninguém sabe o que está no frasco, a cinesiologia aplicada acerta no nível do acaso. Revisões sistemáticas não encontraram validade diagnóstica.</li>
+<li><strong>Sem mecanismo plausível:</strong> nada conhecido permite que uma substância num frasco fechado mude a força dos dedos.</li>
+<li><strong>Sem validação independente:</strong> quase toda a literatura vem do criador e de seu grupo.</li>
+<li><strong>Questionamento institucional:</strong> já houve casos em que órgãos disciplinares médicos consideraram inadequado usá-lo como diagnóstico.</li>
+<li><strong>Não é MTC clássica:</strong> ele não aparece nos textos tradicionais.</li></ol>
+<h2>Teste você mesma: o experimento duplo-cego</h2>
+<p>Você precisa de um examinador, de uma terceira pessoa e de 10 frascos opacos idênticos.</p>
+<ol class="steps">
+<li>A terceira pessoa põe açúcar em 5 frascos e sal em 5, numera e anota a lista em segredo.</li>
+<li>O examinador não sabe qual é qual. Você segura cada frasco e ele faz o O-Ring.</li>
+<li>Ele anota "forte" ou "fraco" para cada frasco.</li>
+<li>Só no fim vocês comparam com a lista.</li>
+<li>Se o teste funcionar: cerca de 10 acertos em 10. Por acaso: cerca de 5 em 10.</li></ol>
+<p>Essa é a lógica que separa um método que funciona de um que só parece funcionar.</p>`,
+q:[["O que explica o anel 'enfraquecer' no O-Ring?",["Energia da substância","Efeito ideomotor e expectativa","Campo magnético"],1,"Movimentos inconscientes guiados pela expectativa."],
+["Em testes cegos, a taxa de acerto da cinesiologia aplicada fica:",["Perto de 100%","No nível do acaso","Acima de 90%"],1,"Sem saber o que está no frasco, os acertos caem para o acaso."],
+["No experimento com 10 frascos, quantos acertos o acaso produz?",["Cerca de 5","Cerca de 10","Nenhum"],0,"Com duas opções, o acaso acerta cerca de metade."]]},
+
+{t:"Próximos passos",s:"Livros, prática e formação",h:`
+<h1>Próximos passos</h1>
+<h2>Leituras</h2>
+<ul><li>Giovanni Maciocia, <em>Os Fundamentos da Medicina Chinesa</em>: a referência das formações brasileiras.</li>
+<li>Giovanni Maciocia, <em>Diagnóstico na Medicina Chinesa</em>.</li>
+<li>Ted Kaptchuk, <em>A Teia Que Não Tem Tecelão</em>: introdução conceitual excelente.</li></ul>
+<h2>Prática</h2>
+<p>Procure um grupo de Tai Chi ou de Qigong; muitas UBSs do SUS oferecem, dentro da PNPIC.</p>
+<h2>Pensamento crítico</h2>
+<p>Consulte a <a href="https://www.cochranelibrary.com">Cochrane Library</a> e o <a href="https://www.nccih.nih.gov">NCCIH</a> para checar a evidência de cada terapia.</p>
+<h2>Formação profissional</h2>
+<p>Para atender pessoas: especialização em acupuntura ou em MTC reconhecida pelo conselho da sua profissão, com prática clínica supervisionada.</p>
+<h2>Autoavaliação</h2>
+<ul><li>Sei explicar Yin-Yang e os Cinco Elementos com exemplos.</li><li>Sei descrever os Quatro Exames e os Oito Princípios.</li><li>Consigo descrever cor, forma e saburra de uma língua.</li><li>Conheço as terapias, sua evidência e seus riscos.</li><li>Sei diferenciar o diagnóstico tradicional de métodos sem validação.</li></ul>`,
+q:[["Onde a prática de Tai Chi e Qigong costuma ser oferecida gratuitamente?",["Em UBSs do SUS","Só em clínicas privadas","Em farmácias"],0,"A PNPIC inclui práticas corporais da MTC no SUS."]]}
+];
+
+const G=[["Qi","Energia vital ou sopro; impulsiona, aquece, protege, contém e transforma."],["Yin","Polo da substância, do frio, do repouso e do interior."],["Yang","Polo da função, do calor, do movimento e do exterior."],["Xue","Sangue: nutre, umedece e abriga a mente."],["Jing","Essência constitucional guardada no Rim."],["Shen","Mente ou espírito; abriga-se no Coração."],["Jin Ye","Líquidos corporais."],["Zang","Órgãos Yin: Fígado, Coração, Baço, Pulmão e Rim."],["Fu","Vísceras Yang: Vesícula, Intestinos, Estômago, Bexiga e Triplo Aquecedor."],["Wu Xing","Os Cinco Elementos ou movimentos."],["Saburra","Revestimento da língua."],["Bian Zheng","Identificação de padrões."],["Si Zhen","Os Quatro Exames."],["Ba Gang","Os Oito Princípios."],["Cun, Guan, Chi","As três posições do pulso radial."],["Moxabustão","Aquecimento de pontos com artemísia."],["Wei Qi","Qi defensivo."],["Ren Mai","Meridiano extraordinário da linha média anterior."],["Du Mai","Meridiano extraordinário da linha média posterior."],["PNPIC","Política Nacional de Práticas Integrativas e Complementares do SUS."],["BDORT","Bi-Digital O-Ring Test; teste muscular sem validação diagnóstica."],["Efeito ideomotor","Movimento muscular inconsciente guiado pela expectativa."]];
+
+const K='mtc-curso-v1';
+let st={done:[],ans:{}};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.done)st={done:s.done,ans:s.ans||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const els=[["Madeira","#2e8b57"],["Fogo","#d7261e"],["Terra","#d9a400"],["Metal","#b8bec4"],["Água","#1f4e8c"]];
+{
+  const cx=200,cy=195,R=140,r=40;
+  const P=els.map((e,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>';
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`;
+  P.forEach((p,i)=>{const q=P[(i+2)%5];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="5 5"/>`});
+  P.forEach((p,i)=>{const a1=-Math.PI/2+i*2*Math.PI/5+.33,a2=a1+2*Math.PI/5-.66;s+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ar)"/>`});
+  s+=`<g transform="translate(${cx} ${cy})"><circle r="44" fill="#fff"/><path d="M0-44A44 44 0 0 1 0 44A22 22 0 0 1 0 0A22 22 0 0 0 0-44Z" fill="#1b1613"/><circle cy="-22" r="7" fill="#fff"/><circle cy="22" r="7" fill="#1b1613"/></g>`;
+  P.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${els[i][1]}" stroke="#fff" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="600" font-size="14" fill="${i==3?'#1b1613':'#fff'}">${els[i][0]}</text>`});
+  $('elems').innerHTML=s;
+}
+
+const list=()=>{
+  $('ml').innerHTML=M.map((m,i)=>{const d=st.done.includes(i);return `<li><a href="#m${i+1}" class="${d?'done':''}"><b>${d?'✓':i+1}</b><span><strong>${m.t}</strong><small>${m.s}</small></span>${d?'<span class="chk">Concluído</span>':''}</a></li>`}).join('');
+  const n=st.done.length;$('pt').textContent=`${n} de ${M.length} módulos concluídos`;$('pb').style.width=(n/M.length*100)+'%';
+  const nx=M.findIndex((m,i)=>!st.done.includes(i));
+  $('t-mod').href='#m'+((nx<0?0:nx)+1);$('tl').textContent=n?(nx<0?'Revisar':'Continuar'):'Começar';
+};
+
+const mod=i=>{
+  const m=M[i];$('mt').textContent=`Módulo ${i+1} · ${m.t}`;
+  const qs=m.q.map((q,j)=>{const a=st.ans[i+'-'+j];return `<div class="q" data-j="${j}"><p>${j+1}. ${q[0]}</p>${q[1].map((o,k)=>`<button type="button" data-k="${k}" class="${a!=null&&k==q[2]?'r':''}${a==k&&k!=q[2]?' w':''}">${o}</button>`).join('')}<div class="fb">${a!=null?(a==q[2]?'Certo! ':'Não exatamente. ')+q[3]:''}</div></div>`}).join('');
+  const d=st.done.includes(i);
+  $('mc').innerHTML=m.h+`<div class="quiz"><h2 style="margin-top:0">Teste rápido</h2>${qs}<button type="button" class="main${d?' ok':''}" id="fin">${d?'Módulo concluído ✓':'Marcar módulo como concluído'}</button></div><div class="pager">${i>0?`<a href="#m${i}">‹ Anterior</a>`:''}${i<M.length-1?`<a href="#m${i+2}">Próximo ›</a>`:'<a href="#inicio">Voltar ao início</a>'}</div>`;
+  $('mc').querySelectorAll('.q').forEach(el=>el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const j=+el.dataset.j,k=+b.dataset.k,q=m.q[j];
+    st.ans[i+'-'+j]=k;save();
+    el.querySelectorAll('button').forEach((x,n)=>{x.className=n==q[2]?'r':(n==k?'w':'')});
+    el.querySelector('.fb').textContent=(k==q[2]?'Certo! ':'Não exatamente. ')+q[3];
+  }));
+  $('fin').addEventListener('click',()=>{
+    const x=st.done.indexOf(i);if(x<0)st.done.push(i);else st.done.splice(x,1);save();
+    const on=x<0;$('fin').className='main'+(on?' ok':'');$('fin').textContent=on?'Módulo concluído ✓':'Marcar módulo como concluído';list();
+  });
+};
+
+const gl=f=>{f=(f||'').toLowerCase();$('gl').innerHTML=G.filter(g=>(g[0]+g[1]).toLowerCase().includes(f)).map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')||'<dd>Nenhum termo encontrado.</dd>'};
+$('gs').addEventListener('input',e=>gl(e.target.value));
+
+const route=()=>{
+  const h=location.hash.slice(1)||'inicio';const mm=/^m([1-6])$/.exec(h);
+  $('v-inicio').hidden=!!mm||h=='glossario';$('v-mod').hidden=!mm;$('v-glossario').hidden=h!='glossario';
+  ['inicio','mod','glossario'].forEach(t=>$('t-'+t).classList.toggle('on',(t=='mod'&&mm)||(t=='glossario'&&h=='glossario')||(t=='inicio'&&!mm&&h!='glossario')));
+  if(mm)mod(+mm[1]-1);if(h=='glossario')gl($('gs').value);list();window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
